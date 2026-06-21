@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>写给新手的 Git 入门指南 — 我的博客</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container">
+      <a href="../index.html" class="navbar-brand">✍️ 我的博客</a>
+      <div class="navbar-links">
+        <a href="../index.html">首页</a>
+        <a href="../about.html">关于我</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <a href="../index.html" class="back-link">← 返回首页</a>
+
+    <article>
+      <header class="post-header">
+        <h1>写给新手的 Git 入门指南</h1>
+        <p class="post-meta">发布于 2026 年 6 月 8 日 · 约 1300 字</p>
+      </header>
+
+      <div class="post-body">
+        <p>
+          如果你刚开始学编程，Git 可能会是你遇到的第一个真正的"拦路虎"。那些黑底白字的命令行、一堆英文术语、看起来差不多的操作——确实让人头大。
+        </p>
+        <p>
+          这篇文章不会让你成为 Git 专家，但能帮你在 15 分钟内搞懂 Git 最核心的四个概念，以及日常开发中 90% 会用到的操作。
+        </p>
+
+        <h2>Git 是什么？</h2>
+        <p>
+          简单说，Git 是一个<strong>版本管理工具</strong>。它做的事情和玩游戏存档很类似：
+        </p>
+        <ul>
+          <li>你可以在任何时候"存档"（叫做 commit）</li>
+          <li>如果后面的改动搞砸了，可以回到之前的存档</li>
+          <li>你可以开"支线"（叫做 branch）尝试新东西，不影响主线</li>
+          <li>你可以把支线合并回主线（叫做 merge）</li>
+        </ul>
+        <p>
+          把这个类比记在心里，下面所有的概念都会容易理解很多。
+        </p>
+
+        <h2>四个核心概念</h2>
+
+        <h3>1. 仓库（Repository）</h3>
+        <p>
+          仓库就是<strong>一个被 Git 管理的文件夹</strong>。在这个文件夹里，Git 会悄悄记录你对文件做的每一次修改。用 <code>git init</code> 创建一个新仓库，或者用 <code>git clone 地址</code> 从网上下载一个已有的仓库。
+        </p>
+
+        <h3>2. 提交（Commit）</h3>
+        <p>
+          Commit 就是一个存档点。每次 <code>git commit</code>，Git 会给当前所有文件的快照拍一张照片，并附上你写的说明。如果以后出了问题，你可以随时回到任意一个 commit。
+        </p>
+        <p>
+          流程图：<strong>修改文件 → git add → git commit</strong>
+        </p>
+        <p>
+          <code>git add</code> 的意思是"这些文件我要存档了"，相当于选择哪些文件参与这次保存。<code>git commit</code> 才是真正按下快门。
+        </p>
+
+        <h3>3. 分支（Branch）</h3>
+        <p>
+          分支是 Git 最强大的功能。你可以想象你的项目是一条时间线，默认的主线叫做 <code>main</code>（或 <code>master</code>）。当你想要开发一个新功能时，你从主线分出一条新的时间线——这就是分支。
+        </p>
+        <p>
+          在分支上怎么改都不会影响主线。等新功能写好了、测试通过了，再把分支合并回主线。这就是现代软件开发的标准流程。
+        </p>
+
+        <h3>4. 合并（Merge）</h3>
+        <p>
+          Merge 就是把两条时间线合在一起。通常你会把自己的功能分支合并到 <code>main</code> 上。如果两条线上都有人改了同一个文件的同一行，会发生冲突——Git 会让你手动决定用谁的版本。这是 Git 使用中最需要小心的地方。
+        </p>
+
+        <h2>日常使用的最简流程</h2>
+        <p>
+          对于个人项目，你只需要记住以下 5 条命令：
+        </p>
+        <ol>
+          <li><code>git status</code> — 看看改了哪些文件</li>
+          <li><code>git add .</code> — 把所有修改加入暂存区</li>
+          <li><code>git commit -m "做了什么事情"</code> — 存档并写说明</li>
+          <li><code>git push</code> — 把本地存档同步到 GitHub</li>
+          <li><code>git pull</code> — 把 GitHub 上的更新拉回本地</li>
+        </ol>
+        <p>
+          团队协作时再加两个：
+        </p>
+        <ol start="6">
+          <li><code>git branch 分支名</code> — 创建新分支</li>
+          <li><code>git checkout 分支名</code> — 切换到那个分支</li>
+        </ol>
+
+        <h2>一个小建议</h2>
+        <blockquote>
+          不要试图把所有 Git 命令背下来。永远可以随时搜索，大家都是这么做的。
+        </blockquote>
+        <p>
+          Git 是一个工具，不是一门考试。用着用着就熟了。如果你刚开始，打开终端，建一个测试仓库，试着 add、commit、创建分支、合并分支——动手比看十篇文章都有用。
+        </p>
+        <p>祝你在编程路上越走越远！</p>
+      </div>
+    </article>
+
+    <hr>
+    <a href="../index.html" class="back-link">← 返回首页，浏览更多文章</a>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 我的博客 · 用 ❤️ 和纯 HTML 手写</p>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
